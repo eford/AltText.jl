@@ -1,0 +1,32 @@
+# AltTextGenerator configuration
+# --------------------------------
+# All keys are optional; omit any section to use the built-in default.
+# Priority: call-site kwargs > this file > user config > built-in defaults.
+#
+# User-level config lives at:
+#   Linux/macOS : ~/.config/alt_text_generator/config.toml
+#   Windows     : %APPDATA%\alt_text_generator\config.toml
+
+[llm]
+# PromptingTools model tag.
+# Examples: "gpt4o", "gpt4o-mini", "claude-3-5-sonnet-20241022", "llava"
+model = "gpt4o"
+
+# Backend schema.  Omit (or leave blank) to let PromptingTools infer from model.
+# Valid values: "openai", "anthropic", "ollama"
+# schema = "openai"
+
+[llm.http_kwargs]
+# Extra keyword arguments forwarded to the HTTP layer.
+# timeout = 60
+# proxy   = "http://proxy.example.com:8080"
+
+[prompt]
+# The prompt sent to the vision LLM.
+# The model should return ONLY the alt text string.
+template = """
+You are an accessibility expert writing alt text for images on a website.
+Describe this image concisely in 1–2 sentences (ideally ≤125 characters).
+Focus on meaningful content; omit phrases like "image of" or "picture of".
+Return ONLY the alt text string — no quotes, no extra commentary.
+"""
