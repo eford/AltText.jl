@@ -263,14 +263,14 @@ function resolve_prompt(preset_or_template::String, is_context::Bool=false)::Str
 
     key = Symbol(lowercase(strip(preset_or_template)))
 
-    # Direct hit (e.g. "context_scientific")
-    haskey(PROMPT_TEMPLATES, key) && return PROMPT_TEMPLATES[key]
-
-    # Auto-select context variant (e.g. "scientific" → :context_scientific)
+    # Auto-select context variant first when is_context (e.g. "scientific" → :context_scientific)
     if is_context
         ctx_key = Symbol("context_" * string(key))
         haskey(PROMPT_TEMPLATES, ctx_key) && return PROMPT_TEMPLATES[ctx_key]
     end
+
+    # Direct hit (e.g. "context_scientific")
+    haskey(PROMPT_TEMPLATES, key) && return PROMPT_TEMPLATES[key]
 
     # Treat as a literal template
     return preset_or_template
@@ -326,7 +326,7 @@ function load_config(; project_dir::String="",
     elseif !isempty(prompt_preset_name)
         resolve_prompt(prompt_preset_name, false)
     else
-        DEFAULT_PROMPT
+        strip(DEFAULT_PROMPT)
     end
 
     # Fix 8: context prompt auto-selects from the main preset when

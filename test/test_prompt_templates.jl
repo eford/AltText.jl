@@ -12,22 +12,22 @@ using Test
                     :ecommerce, :seo,
                     :context_default, :context_detailed, :context_scientific]
         for k in expected
-            @test haskey(PROMPT_TEMPLATES, k) "Missing preset :$k"
+            @test haskey(PROMPT_TEMPLATES, k)
         end
     end
 
     @testset "All context templates contain required placeholders" begin
         for key in [:context_default, :context_detailed, :context_scientific]
             t = PROMPT_TEMPLATES[key]
-            @test occursin("{{context}}",     t) "$(key) missing {{context}}"
-            @test occursin("{{source_type}}", t) "$(key) missing {{source_type}}"
+            @test occursin("{{context}}",     t)
+            @test occursin("{{source_type}}", t)
         end
     end
 
     @testset "Non-context templates do not contain placeholders" begin
         for key in [:default, :concise, :detailed, :scientific, :ecommerce, :seo]
             t = PROMPT_TEMPLATES[key]
-            @test !occursin("{{context}}", t) "$(key) should not have {{context}}"
+            @test !occursin("{{context}}", t)
         end
     end
 

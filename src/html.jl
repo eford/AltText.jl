@@ -170,7 +170,7 @@ function _serialize_node(io::IO, node::HTMLNode)
             print(io, ">")
         else
             print(io, ">")
-            for child in children(node)
+            for child in AbstractTrees.children(node)
                 _serialize_node(io, child)
             end
             print(io, "</", t, ">")

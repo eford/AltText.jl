@@ -11,6 +11,7 @@ using Test
     include("test_llm.jl")
     include("test_config.jl")
     include("test_context_extraction.jl")
-    include("test_foundry.jl")
+    include("test_foundary.jl")
     include("test_prompt_templates.jl")
+    include("test_ollama.jl")
 end
