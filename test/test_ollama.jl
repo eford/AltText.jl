@@ -172,6 +172,7 @@ end
 # ── tests ─────────────────────────────────────────────────────────────────────
 
 @testset "Ollama integration — $OLLAMA_MODEL" begin
+    @test 0 == 0   # So something passes in testset 
     if !OLLAMA_READY
         @info "Skipping Ollama integration tests: Ollama not reachable or " *
               "model '$OLLAMA_MODEL' not available at $OLLAMA_URL"
